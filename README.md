@@ -1,16 +1,16 @@
 # Aarambha AI Customer Service Chatbot
 
-An intelligent, RAG-powered customer service assistant built with Django REST Framework and React. It features real-time intent classification, vector-based document retrieval (ChromaDB), and LLM-synthesized responses for accurate, context-aware customer support.
+An intelligent, RAG powered customer service assistant built with Django REST Framework and React. It features real time intent classification, vector based document retrieval (ChromaDB), and LLM synthesized responses for accurate, context aware customer support.
 
 ## Features
 
-- **Intent Classification**: Hybrid heuristic + Gemini LLM-based NLU for robust intent detection (FAQ, TrackOrder, CancelOrder, RefundRequest, Escalate, Greeting)
-- **RAG Pipeline**: Ingest custom documents into a ChromaDB vector store; retrieved context is fed to Gemini for natural-language answers
-- **Multi-turn Conversations**: Context-aware dialogue with session history management
-- **Tool Dispatching**: Modular tool system for order lookup, FAQ search, and human escalation
-- **Analytics**: Conversation tracking and intent analytics
-- **Real-time Ready**: WebSocket support via Django Channels + Redis
-- **Modern UI**: React 19 + Tailwind CSS chat interface
+  **Intent Classification**: Hybrid heuristic + Gemini LLM based NLU for robust intent detection (FAQ, TrackOrder, CancelOrder, RefundRequest, Escalate, Greeting)
+  **RAG Pipeline**: Ingest custom documents into a ChromaDB vector store; retrieved context is fed to Gemini for natural language answers
+  **Multi turn Conversations**: Context aware dialogue with session history management
+  **Tool Dispatching**: Modular tool system for order lookup, FAQ search, and human escalation
+  **Analytics**: Conversation tracking and intent analytics
+  **Real time Ready**: WebSocket support via Django Channels + Redis
+  **Modern UI**: React 19 + Tailwind CSS chat interface
 
 ## Architecture
 
@@ -50,13 +50,13 @@ customer_service_assistance/
 
 ### Tech Stack
 
-- Django + Django REST Framework
-- Channels + Redis (WebSocket/real-time foundations)
-- Celery (background task foundations)
-- ChromaDB + Sentence Transformers (`all-MiniLM-L6-v2`) for RAG
-- Google Gemini for NLU and response generation
-- drf-spectacular (OpenAPI/Swagger)
-- SQLite default (PostgreSQL ready for orders DB)
+  Django + Django REST Framework
+  Channels + Redis (WebSocket/real time foundations)
+  Celery (background task foundations)
+  ChromaDB + Sentence Transformers (`all MiniLM L6 v2`) for RAG
+  Google Gemini for NLU and response generation
+  drf spectacular (OpenAPI/Swagger)
+  SQLite default (PostgreSQL ready for orders DB)
 
 ### Setup
 
@@ -64,7 +64,7 @@ customer_service_assistance/
 
 ```bash
 cd customer_service_assistance
-python3 -m venv .venv
+python3  m venv .venv
 source .venv/bin/activate
 ```
 
@@ -72,7 +72,7 @@ source .venv/bin/activate
 
 ```bash
 cd backend
-pip install django djangorestframework django-cors-headers djangorestframework-simplejwt redis django-redis channels channels-redis google-generativeai sentence-transformers chromadb psycopg2-binary celery python-decouple whitenoise django-filter drf-spectacular
+pip install django djangorestframework django cors headers djangorestframework simplejwt redis django redis channels channels redis google generativeai sentence transformers chromadb psycopg2 binary celery python decouple whitenoise django filter drf spectacular
 ```
 
 #### 3. Configure environment
@@ -81,13 +81,13 @@ Create `backend/.env`:
 
 ```env
 DEBUG=True
-SECRET_KEY=django-insecure-change-this-in-production-use-a-long-random-string
+SECRET_KEY=django insecure change this in production use a long random string
 ALLOWED_HOSTS=localhost,127.0.0.1
 
 DATABASE_URL=sqlite:///db.sqlite3
 REDIS_URL=redis://127.0.0.1:6379/0
 
-GEMINI_API_KEY=your-gemini-api-key-here
+GEMINI_API_KEY=your gemini api key here
 
 CORS_ALLOWED_ORIGINS=http://localhost:5173,http://127.0.0.1:5173
 ```
@@ -109,7 +109,7 @@ python3 manage.py ingest_docs
 To ingest custom documents from a JSON file:
 
 ```bash
-python3 manage.py ingest_docs --file path/to/docs.json
+python3 manage.py ingest_docs   file path/to/docs.json
 ```
 
 JSON format:
@@ -134,7 +134,7 @@ python3 manage.py runserver 127.0.0.1:8000
 Base URL: `http://127.0.0.1:8000`
 
 | Method | Endpoint | Description |
-|--------|----------|-------------|
+|        |          |             |
 | POST | `/api/v1/chat/` | Send a chat message |
 | GET | `/api/v1/chat/sessions/<id>/history/` | Get session history |
 | DELETE | `/api/v1/chat/sessions/<id>/` | Close a session |
@@ -149,11 +149,11 @@ Base URL: `http://127.0.0.1:8000`
 
 ### Tech Stack
 
-- React 19 + React Router
-- TanStack Query
-- Zustand
-- Tailwind CSS
-- Axios
+  React 19 + React Router
+  TanStack Query
+  Zustand
+  Tailwind CSS
+  Axios
 
 ### Setup
 
@@ -203,28 +203,28 @@ npm run dev
 
 ## RAG / Knowledge Base
 
-The chatbot uses a Retrieval-Augmented Generation pipeline:
+The chatbot uses a Retrieval Augmented Generation pipeline:
 
-1. **Ingestion**: `python3 manage.py ingest_docs` embeds documents with `all-MiniLM-L6-v2` and stores them in ChromaDB.
-2. **Retrieval**: When a user asks an FAQ-classified question, `RAGRetriever` performs similarity search on the vector store.
+1. **Ingestion**: `python3 manage.py ingest_docs` embeds documents with `all MiniLM L6 v2` and stores them in ChromaDB.
+2. **Retrieval**: When a user asks an FAQ classified question, `RAGRetriever` performs similarity search on the vector store.
 3. **Synthesis**: Retrieved chunks are injected into the Gemini prompt via `<retrieved_information>` tags, and the LLM generates a natural, conversational answer.
 
 ## Environment Variables Reference
 
 | Variable | Description | Default |
-|----------|-------------|---------|
+|          |             |         |
 | `DEBUG` | Django debug mode | `False` |
 | `SECRET_KEY` | Django secret key | *(required)* |
-| `ALLOWED_HOSTS` | Comma-separated hosts | `localhost` |
+| `ALLOWED_HOSTS` | Comma separated hosts | `localhost` |
 | `REDIS_URL` | Redis connection URL | `redis://127.0.0.1:6379/0` |
 | `GEMINI_API_KEY` | Google Gemini API key | *(required)* |
-| `GEMINI_MODEL` | Gemini model name | `gemini-flash-latest` |
+| `GEMINI_MODEL` | Gemini model name | `gemini flash latest` |
 | `CORS_ALLOWED_ORIGINS` | Allowed frontend origins | `http://localhost:5173` |
 
 ## Notes
 
-- Vite dev server proxies `/api` and `/ws` to Django.
-- The default database is SQLite (`backend/db.sqlite3`).
-- ChromaDB data is stored in `backend/chroma_db/` and is gitignored.
-- For production, configure PostgreSQL as the primary database and set up a proper WSGI/ASGI server.
+  Vite dev server proxies `/api` and `/ws` to Django.
+  The default database is SQLite (`backend/db.sqlite3`).
+  ChromaDB data is stored in `backend/chroma_db/` and is gitignored.
+  For production, configure PostgreSQL as the primary database and set up a proper WSGI/ASGI server.
 
